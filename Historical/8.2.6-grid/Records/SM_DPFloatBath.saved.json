@@ -1,0 +1,8 @@
+{
+  "model": "006383a37eefff06213e5d1ce14020495d422fec6e03d5c9bf811c2eed7cff00",
+  "asset": "e929f0f3e3748f47663b82d88b3eff7159e3b267ce39c1ae04a5ae78a9659b12",
+  "triangles": 55848,
+  "lods": 4,
+  "material": "/FactoryParts/Works/MI_EarlyPaint.MI_EarlyPaint",
+  "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+}
