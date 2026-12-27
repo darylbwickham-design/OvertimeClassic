@@ -10,3 +10,19 @@ __pycache__/
 /Installer/**/obj/
 /dist/
 *.dpapi
+
+# Local Classic handover, reference snapshots, testing and signing material
+/ReleaseBaseline/
+/Prototype/
+/QA/
+/Reference/
+/SDK/
+*.log
+*.sav
+*.dmp
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*

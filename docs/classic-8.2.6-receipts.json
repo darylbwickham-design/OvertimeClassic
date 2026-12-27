@@ -1,0 +1,140 @@
+{
+  "project": "Classic Overtime",
+  "plugin": "Highwater",
+  "version": "8.2.6",
+  "platform": "Windows",
+  "gameBuild": 588266,
+  "sml": "3.12.1",
+  "publicKey": "Installer/Updater/Release.pub",
+  "baseline": {
+    "version": "8.2.5",
+    "signatureVerified": true,
+    "artifacts": {
+      "Overtime-8.2.5-Windows.zip": {
+        "sha256": "f8846af6673d8f256e278ef0232989ce3b3362c7724c144f822fefe2861aef02",
+        "bytes": 1274030365
+      },
+      "Overtime-8.2.5-Windows.zip.sig": {
+        "sha256": "cd69b8181bfb6202447c0100e7fb7b4d8938af2d38cb905293bc2f1a7aa8350a",
+        "bytes": 64
+      }
+    }
+  },
+  "candidates": [
+    {
+      "checkpoint": "classic/8.2.6-rc1",
+      "commit": "f824bde375ecae4979c259eb066c9a4c230182df",
+      "tree": "6ad70386a40444427d9871af25d9cce7c510c419",
+      "trackedFiles": 5022,
+      "sourceFilesDifferingOnlyInLineEndings": 359,
+      "artifacts": {
+        "Overtime-8.2.6-Source.zip": {
+          "bytes": 655063214,
+          "sha256": "a77324c91a227a1c0c19f5044041ae63a89d77ad84ed78bac00f3e30bf390e3f"
+        },
+        "Overtime-8.2.6-Windows.zip": {
+          "bytes": 1282760945,
+          "sha256": "9e1a9a33c706a7072f971c96ba69b8f380e604ab575aa5c88b4f2427f6184a26"
+        },
+        "Overtime-8.2.6-Windows.zip.sig": {
+          "bytes": 64,
+          "sha256": "aa8b1f8a04896506c412b4e25bbb6a9f3f5df4a901dfebaf16dc2804b8cfcbe1"
+        }
+      },
+      "signatureVerified": true
+    },
+    {
+      "checkpoint": "classic/8.2.6-rc2",
+      "commit": "9ecec8a1c7d14e166c0f569deaf6e23d0b9ad99e",
+      "tree": "4e29032bb377048492ad95375882d1a562765706",
+      "trackedFiles": 5023,
+      "sourceFilesDifferingOnlyInLineEndings": 360,
+      "artifacts": {
+        "Overtime-8.2.6-Source.zip": {
+          "bytes": 642714479,
+          "sha256": "8d4636878eb461c6283404f7425e3f92de34995b94ee14fb8ffd0966b7bcce53"
+        },
+        "Overtime-8.2.6-Windows.zip": {
+          "bytes": 1282762756,
+          "sha256": "5bf4fba06a0921c4fcb061465e48c1aea1792ca7c78d6d7a78d6d16b568c5213"
+        },
+        "Overtime-8.2.6-Windows.zip.sig": {
+          "bytes": 64,
+          "sha256": "04c97e65257f6906499b2e18f21f93c3154992222a20e435956f853ebbc5b134"
+        }
+      },
+      "signatureVerified": true,
+      "payloadFileCount": 98,
+      "payloadSha256": {
+        "Windows/Binaries/Win64/FactoryGameEGS-Highwater-Win64-Shipping.dll": "813edbc13005ab46795d40dc98d056d2771f345dc13ff63a0209cb1ce8219f04",
+        "Windows/Binaries/Win64/FactoryGameSteam-Highwater-Win64-Shipping.dll": "65040430bdcdfcf0cb4a87df54dba93e7929143335f9ff94e9d8c3b9de7545d1",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.pak": "a11ceb9f029ed1c816485fe141d9b7e413f01d15679cacfbe3463556ec356741",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.ucas": "babbd6b4ff251720907b60695607d13973950b95d8441a9954ad8c29f65ee35c",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.utoc": "5ed133ac2952795f117366b7c7b2dfba7136c5f2050200780d6103dfaa1993eb",
+        "Windows/Highwater.uplugin": "7fe71b8c45a419628c731053c334946d2282e84e321e49676f2c0e649213ccfb"
+      }
+    },
+    {
+      "checkpoint": "classic/8.2.6-rc3",
+      "commit": "c5d62b98c422cc80cf6c1b1c45a6c95871285a09",
+      "tree": "9041330134485296f6d6084a9ca8d8759f489f3f",
+      "trackedFiles": 5026,
+      "sourceFilesDifferingOnlyInLineEndings": 362,
+      "artifacts": {
+        "Overtime-8.2.6-Source.zip": {
+          "bytes": 655311290,
+          "sha256": "71245e4eebfa77872e29f48c5994719d625c8750444e4790b9bf6f37f7523f84"
+        },
+        "Overtime-8.2.6-Windows.zip": {
+          "bytes": 1282996377,
+          "sha256": "a8eb7395e6b8d0f752440c959259b74d5f869e454281ca19007f5931c0cba7f4"
+        },
+        "Overtime-8.2.6-Windows.zip.sig": {
+          "bytes": 64,
+          "sha256": "c33153acc9c2fd0f6f20adfb8c8b9210909e2110f4f1eed55c49b66988645c7d"
+        }
+      },
+      "signatureVerified": true,
+      "payloadFileCount": 99,
+      "payloadSha256": {
+        "Windows/Binaries/Win64/FactoryGameEGS-Highwater-Win64-Shipping.dll": "1f9ebdbcdf295c9c73385a5491b6c497393299498439ecb6c25af72af2be368c",
+        "Windows/Binaries/Win64/FactoryGameSteam-Highwater-Win64-Shipping.dll": "49dc071062d8d5b01e14276f8a1600e3a4ca0964c56eae87779f33f305db1aa4",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.pak": "a11ceb9f029ed1c816485fe141d9b7e413f01d15679cacfbe3463556ec356741",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.ucas": "babbd6b4ff251720907b60695607d13973950b95d8441a9954ad8c29f65ee35c",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.utoc": "5ed133ac2952795f117366b7c7b2dfba7136c5f2050200780d6103dfaa1993eb",
+        "Windows/Highwater.uplugin": "7fe71b8c45a419628c731053c334946d2282e84e321e49676f2c0e649213ccfb"
+      }
+    },
+    {
+      "checkpoint": "classic/8.2.6-rc4",
+      "commit": "e031c01ca17ce8fbae11e83bf51c296d13fef128",
+      "tree": "86fab74d3ed0500724f9392f26a4e76001e580c8",
+      "trackedFiles": 5027,
+      "sourceFilesDifferingOnlyInLineEndings": 363,
+      "artifacts": {
+        "Overtime-8.2.6-Source.zip": {
+          "bytes": 642952816,
+          "sha256": "a37a848f7027cb54fe6d40bc83c83b09d66335611467c43c516b74f771512e92"
+        },
+        "Overtime-8.2.6-Windows.zip": {
+          "bytes": 1283008776,
+          "sha256": "5dc5d7947cf82c134737e6fa23df1e7f9434ff09ebd906543277693cf66a6498"
+        },
+        "Overtime-8.2.6-Windows.zip.sig": {
+          "bytes": 64,
+          "sha256": "4b09cb5de22b078a588e81026348997a3e8ce8476bb469f3994f386776c3d33b"
+        }
+      },
+      "signatureVerified": true,
+      "payloadFileCount": 99,
+      "payloadSha256": {
+        "Windows/Binaries/Win64/FactoryGameEGS-Highwater-Win64-Shipping.dll": "5d360a20dca6f852f83f14b3181855ba2012311b7d02a39e98ab2ec535ad26b7",
+        "Windows/Binaries/Win64/FactoryGameSteam-Highwater-Win64-Shipping.dll": "c121504b60724ad80df231ba49f9374619c0d3b881120e8c9877ab71f4736006",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.pak": "a11ceb9f029ed1c816485fe141d9b7e413f01d15679cacfbe3463556ec356741",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.ucas": "babbd6b4ff251720907b60695607d13973950b95d8441a9954ad8c29f65ee35c",
+        "Windows/Content/Paks/Windows/HighwaterFactoryGame-Windows.utoc": "5ed133ac2952795f117366b7c7b2dfba7136c5f2050200780d6103dfaa1993eb",
+        "Windows/Highwater.uplugin": "7fe71b8c45a419628c731053c334946d2282e84e321e49676f2c0e649213ccfb"
+      }
+    }
+  ]
+}
