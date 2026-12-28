@@ -6,6 +6,8 @@ Wild Mercer Spheres and Somersloops can now imitate ADA with the Revision 3 reco
 
 The public RC4 download predates this change.
 
+This development build also balances radio and artefact speech against the recorded vanilla landing dialogue. Each recording has its own gain and peak protection. Master and Dialogue changes apply during playback, including the optional native kit announcement. Pausing the game pauses the lines.
+
 For Satisfactory CL 588266 and SML 3.12.1 on Windows. This is the single Highwater plugin. Test on a new disposable world. Keep the original game and saves separate. Satisfactory Mod Manager can overwrite a manual installation.
 
 ## Known issue on Windows

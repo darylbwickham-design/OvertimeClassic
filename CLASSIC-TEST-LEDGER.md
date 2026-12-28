@@ -2,9 +2,31 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## Voice balance and settings after RC4
+
+The reference was a previous stereo game capture with Master at 52% and Dialogue at 73%. Vanilla ADA measured −26.88 LUFS integrated in the 199.2411–204.4346 s landing interval before Overtime started. This includes game ambience. Matching earlier Overtime recordings against their in-game captures gave an estimated −14.48 dB difference between processed mono speech and the stereo output at those settings. That gives a target of −12.40 LUFS mono before the sliders. This is an estimate from one vanilla scene. Other scenes, sound devices and slider settings can differ.
+
+The offline meter ran the same C++ sample processing as the game. It measured 86 original WAVs, including 21 unused legacy files and the gated Survey Control line. The ten artefact measurements use the supplied speech intervals so the effect tails do not inflate the voice gain. Peak checks cover every full file. The previous mix ranged from approximately −17.98 to −9.39 LUFS. The new mix measured −12.50 to −12.42 LUFS, with a maximum true peak of −1.15 dBTP. All durations and source WAVs are unchanged.
+
+The C++ harness checked 10,609 slider combinations and tested changing and muting levels mid-line on both radio paths. An offscreen Steam DX12 diagnostic session used a disposable profile with audio output disabled. It set the game options, read the gain from the production volume function, restored both options to zero and decoded 55 radio lines and 10 artefact lines with no missing files.
+
+| Master | Dialogue | Observed gain |
+| ---: | ---: | ---: |
+| 0% | 100% | 0 |
+| 100% | 0% | 0 |
+| 52% | 73% | 0.3796 |
+| 50% | 50% | 0.25 |
+| 100% | 100% | 1 |
+| 25% | 80% | 0.20 |
+| 0% | 0% | 0 |
+
+The diagnostic exited normally with code 0. No visible window was observed and no game processes remained. These checks cover the game settings interface and the speech signal before output. Listening to the final mix and checking how the vanilla voice bus responds across slider positions remain open.
+
+Run `BuildTools/Tests/run_harness.ps1` to build the meter, then `python BuildTools/Tests/verify_voice_mix.py --ffmpeg <ffmpeg-path> --package <candidate.zip>` to measure all files and compare the packaged WAVs. Use `--write` only when recalibrating the table after replacing recordings. Rebuild the plugin after recalibration.
+
 ## Artefact proximity development check after RC4
 
-Revision 3 uses the ten complete 24 kHz WAVs in `Resources/Voice`. The direct mix applies 1.70 gain once, with the existing master and dialogue sliders. The lure player has its own transient sound, caption and shuffle bags. It does not queue a story message or change the save schema. Survey Control (09) is dormant pending a verifiable receipt of the first photograph. The public RC4 tag and package predate this addition.
+Revision 3 uses the ten complete 24 kHz WAVs in `Resources/Voice`. This first test used fixed 1.70 gain, later superseded by the per-recording mix. The lure player has its own transient sound, caption and shuffle bags. It does not queue a story message or change the save schema. Survey Control (09) is dormant pending a verifiable receipt of the first photograph. The public RC4 tag and package predate this addition.
 
 The Steam DX12 offscreen checks used a disposable CL 588266 installation, SML 3.12.1, a muted profile and a diagnostic DLL. For the routing checks, the diagnostic DLL substituted silent PCM after decoding and bypassed the zero slider gain for the lure channel only. The player-facing DLL contains neither change. These checks establish event routing and component state. They cannot establish the audible mix or absence of a short native sound before cancellation.
 

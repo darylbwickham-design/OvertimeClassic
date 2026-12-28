@@ -45,12 +45,15 @@ Get-MethodBlock Radio.cpp 'void UHighwaterWorld::Silence()' '#include "ArtefactR
     Set-Content -LiteralPath "$testDir/RadioMethods.inl" -Encoding utf8
 @(
     Get-MethodBlock Works.cpp ' static bool ReplaceVanillaVoice(' ' static void FilterMessages('
-    Get-MethodBlock Radio.cpp ' constexpr float VoiceTrim=' ' float Volume('
 ) | Set-Content -LiteralPath "$testDir/VoiceRules.inl" -Encoding utf8
+Get-MethodBlock Radio.cpp ' float Volume()' ' USoundWaveProcedural* Read(' |
+    Set-Content -LiteralPath "$testDir/Volume.inl" -Encoding utf8
 $vsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $vsRoot = & $vsWhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 Import-Module "$vsRoot/Common7/Tools/Microsoft.VisualStudio.DevShell.dll"
 Enter-VsDevShell -VsInstallPath $vsRoot -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64' | Out-Null
+& cl.exe /nologo /EHsc /O2 /std:c++20 "/Fo$testDir/VoiceMeter.obj" "/Fe$testDir/VoiceMeter.exe" "$PSScriptRoot/VoiceMeter.cpp"
+if($LASTEXITCODE){throw 'Voice meter compile failed'}
 & cl.exe /nologo /EHsc /std:c++20 "/I$testDir" "/Fo$testDir/ClassicHarness.obj" "/Fe$testDir/ClassicHarness.exe" "$PSScriptRoot/ClassicHarness.cpp"
 if($LASTEXITCODE){throw 'Harness compile failed'}
 & "$testDir/ClassicHarness.exe"

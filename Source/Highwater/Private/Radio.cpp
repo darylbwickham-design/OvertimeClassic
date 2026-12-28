@@ -23,6 +23,7 @@
 #include "UI/Message/FGMessageSender.h"
 #include "Narrative/FGMessage.h"
 #include "KitMessage.h"
+#include "VoiceMix.inl"
 
 namespace HWSpeech
 {
@@ -41,25 +42,16 @@ namespace HWSpeech
   for(auto& Line:Table)if(Key==Line.Name)return &Line;
   return nullptr;
  }
- // Player comparison with the vanilla dialogue mix, +3 dB over RC2.
- constexpr float VoiceTrim=1.70f*1.41253754f;
- // Only round off the highest peaks. Leave room for both sliders at 100%.
- static int16 LimitVoicePeak(int16 Sample)
- {
-  const int32 Magnitude=Sample<0?-int32(Sample):int32(Sample);
-  constexpr int32 Knee=11500,Room=1800;
-  static_assert((Knee+Room)*VoiceTrim<32767.f);
-  if(Magnitude<=Knee)return Sample;
-  const int32 Excess=Magnitude-Knee;
-  const int32 Limited=Knee+Room*Excess/(Room+Excess);
-  return int16(Sample<0?-Limited:Limited);
- }
- float Volume(float Gain=VoiceTrim)
+ struct FLevel{const TCHAR* Name;float Gain;int32 Ceiling;};
+ constexpr FLevel Levels[]={
+ #include "VoiceLevels.inl"
+ };
+ float Volume()
  {
   auto Settings=UFGGameUserSettings::GetOptionInterface();
-  if(!Settings)return Gain;
-  auto Value=[&Settings](const TCHAR* Key){return FMath::Clamp(Settings->GetOptionValueTyped<float>(Key,1.f),0.f,1.f);};
-  return Gain*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
+  if(!Settings)return 0.f;
+  return HWVoiceMix::Volume(Settings->GetOptionValueTyped<float>(TEXT("RTPC.Menu_Volume_Master"),0.f),
+                            Settings->GetOptionValueTyped<float>(TEXT("RTPC.Menu_Volume_Dialogue"),0.f));
  }
  USoundWaveProcedural* Read(const FLine& Line)
  {
@@ -82,7 +74,10 @@ namespace HWSpeech
   TArray<int16> Samples;
   Samples.SetNumUninitialized(Info.SampleDataSize/sizeof(int16));
   FMemory::Memcpy(Samples.GetData(),Info.SampleDataStart,Info.SampleDataSize);
-  if(Line.End==0)for(auto& Sample:Samples)Sample=LimitVoicePeak(Sample);
+  for(const FLevel& Level:Levels)if(FCString::Strcmp(Line.Name,Level.Name)==0){
+   HWVoiceMix::Render(Samples.GetData(),Samples.Num(),Level.Gain,Level.Ceiling);
+   break;
+  }
   auto* Wave=NewObject<USoundWaveProcedural>(GetTransientPackage(),NAME_None,RF_Transient);
   Wave->SetSampleRate(24000);Wave->NumChannels=1;Wave->Duration=Seconds;
   Wave->QueueAudio(reinterpret_cast<const uint8*>(Samples.GetData()),Info.SampleDataSize);
@@ -164,6 +159,9 @@ void UHighwaterWorld::Dispatch()
  auto* UI=IsValid(Controller)?Controller->GetGameUI():nullptr;
  if(!IsValid(UI))UI=nullptr;
  double Clock=W->GetTimeSeconds();
+ // Apply both sliders before the native subtitle and interruption paths
+ // can return. Every voice uses the same calibrated PCM and live gain.
+ if(IsValid(Radio))Radio->SetVolumeMultiplier(HWSpeech::Volume());
  if(NativeRadioMessage){
   auto* Widget=UI?UI->GetActiveAudioMessage():nullptr;
   if(!Widget&&!bNativeRadioStarted&&Clock<NativeRadioDeadline)return;
@@ -196,7 +194,6 @@ void UHighwaterWorld::Dispatch()
   NoticeEnds+=Clock-InterruptedAt;bInterrupted=false;
   if(IsValid(Radio))Radio->SetPaused(false);
  }
- if(IsValid(Radio))Radio->SetVolumeMultiplier(HWSpeech::Volume());
  if(NoticeEnds>Clock)return;
  Silence();
  if(Inbox.IsEmpty()||!IsValid(Controller))return;
@@ -216,7 +213,8 @@ void UHighwaterWorld::Dispatch()
   auto* Sender=Kit->mSenderClass.LoadSynchronous();
   auto* Wave=Sender?HWSpeech::Read(*Script):nullptr;
   if(Wave&&(Radio=UGameplayStatics::CreateSound2D(Controller,Wave))){
-   Radio->SetVolumeMultiplier(HWSpeech::Volume()/1.70f);
+   Radio->bIsUISound=false;
+   Radio->SetVolumeMultiplier(HWSpeech::Volume());
    if(Kit->mSubtitles.IsEmpty()){
     auto& Subtitle=Kit->mSubtitles.Emplace_GetRef(Kit->mMessage,Sender);
     Subtitle.TimeOnScreen=Wave->Duration;
@@ -240,7 +238,7 @@ void UHighwaterWorld::Dispatch()
  {
   NoticeDuration=Wave->Duration+.55;NoticeEnds=Clock+NoticeDuration;
   Radio=UGameplayStatics::CreateSound2D(Controller,Wave);
-  if(Radio){Radio->SetVolumeMultiplier(HWSpeech::Volume());Radio->Play();
+  if(Radio){Radio->bIsUISound=false;Radio->SetVolumeMultiplier(HWSpeech::Volume());Radio->Play();
    UE_LOG(LogHighwater,Display,TEXT("ADA playback %s gain=%.2f"),*Cue,HWSpeech::Volume());}
  }else UE_LOG(LogHighwater,Warning,TEXT("Missing or invalid ADA recording %s"),*Cue);
 }

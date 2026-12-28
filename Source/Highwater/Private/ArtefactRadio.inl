@@ -21,7 +21,7 @@ bool UHighwaterWorld::LureBlocked() const
  if(!W||W->bIsTearingDown||W->GetNetMode()==NM_DedicatedServer||
     !Inbox.IsEmpty()||!Notice.IsEmpty()||NativeRadioMessage||UFGLocalSettings::Get()->mNoNarrativeMessages||
     FParse::Param(FCommandLine::Get(),TEXT("nosound"))||FParse::Param(FCommandLine::Get(),TEXT("HighwaterCheck"))||
-    HWSpeech::Volume(1.70f)<=0.f)return true;
+    HWSpeech::Volume()<=0.f)return true;
  auto* PC=Cast<AFGPlayerController>(W->GetFirstPlayerController());
  if(!IsValid(PC)||!PC->IsLocalController()||!PC->GetPawn()||PC->IsPlayingIntroSequence())return true;
  auto* UI=PC->GetGameUI();
@@ -44,7 +44,7 @@ void UHighwaterWorld::PlayLure(AActor* Pickup,UAkComponent* Loop,const FVoicePos
  const int32 Cue=Bag[Index];
  const auto& Line=HWSpeech::Lures[Cue-1];
  auto* Wave=HWSpeech::Read(Line);
- auto* Sound=Wave?UGameplayStatics::CreateSound2D(GetWorld(),Wave,HWSpeech::Volume(1.70f)):nullptr;
+ auto* Sound=Wave?UGameplayStatics::CreateSound2D(GetWorld(),Wave,HWSpeech::Volume()):nullptr;
  if(!IsValid(Sound)){
   UE_LOG(LogHighwater,Warning,TEXT("Artefact %s %s id=%u %s unavailable, retaining native post"),*GetNameSafe(Pickup),*Post.Event.ToString(),Post.Id,Line.Name);
   return;
@@ -56,6 +56,7 @@ void UHighwaterWorld::PlayLure(AActor* Pickup,UAkComponent* Loop,const FVoicePos
  LureLoop=IsValid(Loop)&&Loop->HasActiveEvents()?Loop:nullptr;
  ActiveLure=LastLure=Cue;Bag.RemoveAtSwap(Index);
  LureEnd=GetWorld()->GetTimeSeconds()+Wave->Duration;
+ Sound->bIsUISound=false;
  Sound->Play();
  UE_LOG(LogHighwater,Display,TEXT("Artefact %s %s id=%u replaced by %s"),*GetNameSafe(Pickup),*Post.Event.ToString(),Post.Id,Line.Name);
 }
@@ -75,7 +76,7 @@ void UHighwaterWorld::PollProximity()
      (!LureLoop.IsExplicitlyNull()&&(!Loop||!Loop->IsRegistered()||!Loop->HasActiveEvents()))||
      HWArtefact::LeftRange(Source->GetDistanceTo(Listener),Source->mSignificanceRange))StopLure();
   else{
-   LureSound->SetVolumeMultiplier(HWSpeech::Volume(1.70f));
+   LureSound->SetVolumeMultiplier(HWSpeech::Volume());
    const auto& Line=HWSpeech::Lures[ActiveLure-1];
    const double Time=Line.Duration-(LureEnd-Now);
    if(HWArtefact::Caption(Time,Line.Start,Line.End))LureCaption=Line.Caption;

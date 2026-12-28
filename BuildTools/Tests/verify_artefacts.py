@@ -32,9 +32,9 @@ for i, (row, cue) in enumerate(zip(rows, cues), 1):
         pcm = audio.readframes(frames)
         assert len(pcm) == frames * 2
         peak = max(abs(sample) for sample, in struct.iter_unpack("<h", pcm))
-        assert 0 < peak * 1.70 < 32767
+        assert 0 < peak < 32767
     package["Windows/" + cue["file"]] = path
-    print(f"{name} speech {start:.3f}-{end:.3f}s full {length:.3f}s peak at 1.70x {peak * 1.70:.0f}")
+    print(f"{name} speech {start:.3f}-{end:.3f}s full {length:.3f}s source peak {peak}")
 if len(sys.argv) > 1:
     with zipfile.ZipFile(sys.argv[1]) as z:
         files = z.namelist()
