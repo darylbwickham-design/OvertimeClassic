@@ -396,6 +396,7 @@ public:
  int32 Certificates() const {return Book.IsValid()?Book->Trials:0;}
  int32 RollingCount(int32 Slot) const {return Slot>=0&&Slot<6?Rolling.Output[Slot]:0;}
  void Queue(const FString& Key);
+ void TrackProximityPost(class UAkComponent* Component,FName Event,uint32 PlayingId);
 private:
  void Sample();
  FString Orders() const;
@@ -450,7 +451,19 @@ private:
  UPROPERTY(Transient) TObjectPtr<UClass> SphereKind;
  TSet<TWeakObjectPtr<AActor>> WildSpheres;
  TSet<TWeakObjectPtr<AActor>> ProximitySpeakers;
- void SilenceProximityVoices();
+ struct FVoicePost {FName Event;uint32 Id;double Expires;};
+ TMap<TWeakObjectPtr<class UAkComponent>,FVoicePost> VoicePosts;
+ TWeakObjectPtr<AActor> LureSource;
+ TWeakObjectPtr<class UAkComponent> LureLoop;
+ UPROPERTY(Transient) TObjectPtr<class UAudioComponent> LureSound;
+ TArray<int32> CommonLures,RareLures;
+ int32 LastLure=0,ActiveLure=0;
+ double LureEnd=0;
+ FString LureCaption;
+ void PollProximity();
+ void StopLure();
+ bool LureBlocked() const;
+ void PlayLure(AActor* Pickup,UAkComponent* Loop,const FVoicePost& Post);
  bool SphereRefreshQueued=false;
  void RefreshSpheres();
  TWeakObjectPtr<class UPointLightComponent> SiteLight;

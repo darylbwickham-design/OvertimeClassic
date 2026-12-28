@@ -1,0 +1,121 @@
+{
+  "target": "Highwater 8.2.6",
+  "mix": "Revision 3 | Hand-timed phrase swells, separate low-end and vowel releases, dry ADA with light 64 Hz modulation and a short vocal echo",
+  "format": "PCM signed 16-bit LE mono, 24000 Hz",
+  "timing": "Seconds from WAV start. Speech windows are cue-sheet estimates. Play the full file.",
+  "cues": [
+    {
+      "id": "Artefact01",
+      "file": "Resources/Voice/Artefact01.wav",
+      "source": "01_Acquisition.wav",
+      "duration_s": 6.185,
+      "speech_start_s": 3.48,
+      "speech_end_s": 4.005,
+      "caption": "Collect.",
+      "gate": null,
+      "sha256": "bc48ec38739fbb74a2673349d263aaaeea6b3e4d467e3041a679a22c1bad8aa0"
+    },
+    {
+      "id": "Artefact02",
+      "file": "Resources/Voice/Artefact02.wav",
+      "source": "02_Instruction.wav",
+      "duration_s": 7.245,
+      "speech_start_s": 3.79,
+      "speech_end_s": 5.065,
+      "caption": "Retrieve the specimen.",
+      "gate": null,
+      "sha256": "866bbbb152d77db90c240c1f377fb0f648d10a5347bae7359314cf110ff6f1a8"
+    },
+    {
+      "id": "Artefact03",
+      "file": "Resources/Voice/Artefact03.wav",
+      "source": "03_Insistence.wav",
+      "duration_s": 8.317,
+      "speech_start_s": 4.05,
+      "speech_end_s": 6.136,
+      "caption": "You are required to collect this object.",
+      "gate": null,
+      "sha256": "95e2f48c0748a2dba45256c242fcf105b372f60963854ea13ab9a7039a615037"
+    },
+    {
+      "id": "Artefact04",
+      "file": "Resources/Voice/Artefact04.wav",
+      "source": "04_Impatience.wav",
+      "duration_s": 8.261,
+      "speech_start_s": 4.57,
+      "speech_end_s": 6.081,
+      "caption": "Pick. It. Up.",
+      "gate": null,
+      "sha256": "d5aa16fb6dbf1b0f5f32ac0cc74de5423b537213b8e00f78663999535707447b"
+    },
+    {
+      "id": "Artefact05",
+      "file": "Resources/Voice/Artefact05.wav",
+      "source": "05_Corporate.wav",
+      "duration_s": 13.543,
+      "speech_start_s": 4.08,
+      "speech_end_s": 11.363,
+      "caption": "Please be advised that time spent locating alien artefacts is only considered paid working time upon their successful collection.",
+      "gate": null,
+      "sha256": "e10affa5c6f92c30c4edaabc121c0a5c213c068aff1dabccc9d0532f5e5261a9"
+    },
+    {
+      "id": "Artefact06",
+      "file": "Resources/Voice/Artefact06.wav",
+      "source": "06_Discovery.wav",
+      "duration_s": 13.67,
+      "speech_start_s": 3.92,
+      "speech_end_s": 11.49,
+      "caption": "Congratulations. You are the first human to discover this specimen. To ensure that you remain the first, please collect it immediately.",
+      "gate": null,
+      "sha256": "0fef96a5c968a8a6c2b1b6d47096c41a77ff4ce940db41a6ae3e923c3e0a9a5f"
+    },
+    {
+      "id": "Artefact07",
+      "file": "Resources/Voice/Artefact07.wav",
+      "source": "07_Rescue.wav",
+      "duration_s": 13.647,
+      "speech_start_s": 4.19,
+      "speech_end_s": 11.467,
+      "caption": "An emergency locator beacon has been detected nearby. Collect the device to allow rescue personnel to determine your position.",
+      "gate": null,
+      "sha256": "eb06159ff4c890f3a25b585d3c7b4096f3ec3bc71d010494f911f5d031a43fe8"
+    },
+    {
+      "id": "Artefact08",
+      "file": "Resources/Voice/Artefact08.wav",
+      "source": "08_News.wav",
+      "duration_s": 15.482,
+      "speech_start_s": 4.34,
+      "speech_end_s": 13.302,
+      "caption": "This just in from Earth. A recent medical study has concluded that individuals who collect alien artefacts live significantly longer than those who do not.",
+      "gate": null,
+      "sha256": "8404012e37a2704bf488d0b754d6ab9e8c36217d6cecf1891362aa4b03781e52"
+    },
+    {
+      "id": "Artefact09",
+      "file": "Resources/Voice/Artefact09.wav",
+      "source": "09_Survey.wav",
+      "duration_s": 14.989,
+      "speech_start_s": 4.22,
+      "speech_end_s": 12.809,
+      "caption": "Incoming transmission from Survey Control. We've received your photograph. Could you turn the object over for us, please? You'll need to pick it up.",
+      "gate": "After the first photograph reaches Survey Control",
+      "sha256": "cfaf98c5a4aee5b57b6af81bc72fcae67ef159d9e437712f92d50d6ec95f3b5e"
+    },
+    {
+      "id": "Artefact10",
+      "file": "Resources/Voice/Artefact10.wav",
+      "source": "10_Personal.wav",
+      "duration_s": 15.99,
+      "speech_start_s": 4.39,
+      "speech_end_s": 13.81,
+      "caption": "Relaying a personal message from... your favourite person. Hello. It's me. You promised you'd bring me something back. I'd like that one, please.",
+      "gate": null,
+      "sha256": "eda56d333a518c58d60465a4535fb01c1c6a2590684a76d85e3ee9aebd763a21"
+    }
+  ],
+  "unreal_engine": "5.6.1-CSS CL87",
+  "revision": 3,
+  "runtime": "Classic uses only the complete WAVs. ArtefactVoice.inl holds the captions and speech windows. Verify both with BuildTools/Tests/verify_artefacts.py."
+}

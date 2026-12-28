@@ -169,32 +169,7 @@ struct UAkComponent {
  void SetOutputBusVolume(float level){volume=level;}
  void Stop(){active=false;}
 };
-struct Pickup {
- void* world;
- UAkComponent* voice;
- UAkComponent* loop;
- void* GetWorld(){return world;}
- auto GetClass(){return this;}
-};
-struct FObjectPropertyBase {
- UAkComponent* Pickup::*member;
- auto GetObjectPropertyValue_InContainer(Pickup* p)const{return p->*member;}
-};
-template<class T>const T* FindFProperty(Pickup*,const FString& name){
- static const T voice{&Pickup::voice},loop{&Pickup::loop};
- return name=="m_MercerSphereVO"?&voice:name=="m_WeirdAlienLoop"?&loop:nullptr;
-}
-struct Speakers:std::vector<Ptr<Pickup>> {
- struct Iterator {
-  Speakers& items;
-  int index;
-  explicit operator bool()const{return index<int(items.size());}
-  void operator++(){++index;}
-  auto& operator*(){return items[index];}
-  void RemoveCurrent(){items.erase(items.begin()+index);--index;}
- };
- Iterator CreateIterator(){return {*this,0};}
-};
+#include "../../Source/Highwater/Private/ArtefactRules.inl"
 struct UHighwaterWorld {
  AFGPlayerController pc;
  bool bIsTearingDown=false;
@@ -206,8 +181,8 @@ struct UHighwaterWorld {
  bool bNativeRadioStarted=false,bNativeRadioUnavailable=false,bInterrupted=false;
  FString Notice;
  List<FString> Inbox;
- Speakers ProximitySpeakers;
- void SilenceProximityVoices();
+ bool lure=false;
+ void StopLure(){lure=false;}
  auto GetWorld(){return this;}
  double GetTimeSeconds(){return elapsed;}
  AFGPlayerController* GetFirstPlayerController(){assert(!bIsTearingDown);return &pc;}
@@ -219,14 +194,39 @@ void Test(){
  TestVoiceRules();
  UHighwaterWorld early;
  UAkComponent ambient{&early},voice{&early},foreign{nullptr},inactive{&early,false};
- Pickup target{&early,&voice,&ambient},shared{&early,&ambient,&ambient};
- Pickup stale{nullptr,&ambient,nullptr},unloaded{&early,&inactive,nullptr},other{&early,&foreign,nullptr};
- for(Pickup* p:{&target,&shared,&stale,&unloaded,&other})early.ProximitySpeakers.push_back({p});
- early.ProximitySpeakers.push_back({});
- early.SilenceProximityVoices();
- assert(!voice.active&&voice.volume==0&&ambient.active&&ambient.volume==1.f);
- assert(foreign.active&&inactive.active&&early.ProximitySpeakers.size()==4);
- std::cout<<"PASS distinct proximity speaker stopped, ambient loop, unregistered and foreign emitters preserved, stale pickups removed\n";
+ assert(HWArtefact::VoiceReady(&voice,&ambient,&early));
+ assert(!HWArtefact::VoiceReady(&ambient,&ambient,&early));
+ assert(!HWArtefact::VoiceReady(&foreign,&ambient,&early));
+ assert(!HWArtefact::VoiceReady(&inactive,&ambient,&early));
+ assert(!HWArtefact::VoiceReady(static_cast<UAkComponent*>(nullptr),&ambient,&early));
+ assert(ambient.active&&ambient.volume==1.f);
+ for(bool rare:{false,true}){
+  int last=0;
+  for(int cycle=0;cycle<100;++cycle){
+   TArray<int> bag;
+   HWArtefact::Refill(bag,rare);
+   int mask=0;
+   while(!bag.IsEmpty()){
+    int index=HWArtefact::Select(bag,last,(cycle+bag.Num())%bag.Num());
+    int next=bag[index];
+    assert(next!=last&&next!=9&&next>=1&&next<=10);
+    assert(!(mask&(1<<next)));
+    mask|=1<<next;last=next;
+    bag[index]=bag.back();bag.pop_back();
+   }
+   assert(mask==(rare?0x5e0:0x1e));
+  }
+ }
+ assert(!HWArtefact::Caption(4.339,4.34f,13.302f));
+ assert(HWArtefact::Caption(4.34f,4.34f,13.302f));
+ assert(!HWArtefact::Caption(13.302f,4.34f,13.302f));
+ assert(!HWArtefact::LeftRange(1062.7f,10000.f));
+ assert(!HWArtefact::LeftRange(2103.4f,0.f));
+ assert(HWArtefact::LeftRange(6902.3f,10000.f));
+ assert(HWArtefact::LeftRange(35435.8f,0.f));
+ assert(HWArtefact::LeftRange(1700.f,1500.f));
+ early.lure=true;early.Silence();assert(!early.lure);
+ std::cout<<"PASS artefact voice isolation, shuffle bags, gated Survey, caption window and cancellation\n";
  UIState ui;
  Saved flags;
  early.Book=&flags;

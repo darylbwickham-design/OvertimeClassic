@@ -267,7 +267,7 @@ void UHighwaterWorld::UpdateInstrument()
  const bool AtDesk=ActiveDesk&&DeskOpen&&!PC->bShowMouseCursor&&!(IsValid(LocalUI)&&LocalUI->HasActiveInteractWidget());
  const bool LogOpen=bBoard&&!AtDesk&&!PC->bShowMouseCursor;
  SiteDesk->Display(AtDesk?DeskText:FString(),DeskProgress,ActiveDesk);
- Receiver->Display(RadioOpen?Notice.Mid(Notice.Find(TEXT("\n"))+1):FString(),float(1.-(NoticeEnds-W->GetTimeSeconds())/NoticeDuration));
+ Receiver->Display(RadioOpen?Notice.Mid(Notice.Find(TEXT("\n"))+1):LureCaption,RadioOpen?float(1.-(NoticeEnds-W->GetTimeSeconds())/NoticeDuration):0.f);
  Board->Display(LogOpen&&!SiteText.IsEmpty()?SiteText:(LogOpen?Orders():FString()),Book.IsValid()?Book->Expedition/28.f:0.f,0);
  if(bMeter&&PC->GetPawn()&&!PC->bShowMouseCursor)
  {
@@ -372,7 +372,7 @@ void UHighwaterWorld::UpdateInstrument()
   }
  }
  Panel->Display(Msg,Progress);
- Overlay->SetVisibility(!ShowUse&&!ShowRoutes&&Msg.IsEmpty()&&!RadioOpen&&!LogOpen&&!AtDesk?EVisibility::Collapsed:EVisibility::HitTestInvisible);
+ Overlay->SetVisibility(!ShowUse&&!ShowRoutes&&Msg.IsEmpty()&&!RadioOpen&&LureCaption.IsEmpty()&&!LogOpen&&!AtDesk?EVisibility::Collapsed:EVisibility::HitTestInvisible);
 }
 void UHighwaterWorld::MapSites(ULevel* Level,UWorld* World)
 {

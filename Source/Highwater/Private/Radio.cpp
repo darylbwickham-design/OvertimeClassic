@@ -3,6 +3,8 @@
 #include "Audio.h"
 #include "AkAudioEvent.h"
 #include "AkComponent.h"
+#include "AkGameplayStatics.h"
+#include "FGItemPickup.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "FGGameUserSettings.h"
@@ -24,7 +26,12 @@
 
 namespace HWSpeech
 {
- struct FLine{const TCHAR* Name;const TCHAR* Caption;float Duration;};
+ struct FLine{const TCHAR* Name;const TCHAR* Caption;float Duration;float Start=0,End=0;};
+ // Separate from Find() so a lure can never enter the saved expedition inbox.
+ const FLine Lures[]={
+ #include "ArtefactVoice.inl"
+ };
+ static_assert(UE_ARRAY_COUNT(Lures)==10);
  const FLine Table[]={
  #include "WorksVoice.inl"
  #include "ExpeditionVoice.inl"
@@ -47,12 +54,12 @@ namespace HWSpeech
   const int32 Limited=Knee+Room*Excess/(Room+Excess);
   return int16(Sample<0?-Limited:Limited);
  }
- float Volume()
+ float Volume(float Gain=VoiceTrim)
  {
   auto Settings=UFGGameUserSettings::GetOptionInterface();
-  if(!Settings)return VoiceTrim;
+  if(!Settings)return Gain;
   auto Value=[&Settings](const TCHAR* Key){return FMath::Clamp(Settings->GetOptionValueTyped<float>(Key,1.f),0.f,1.f);};
-  return VoiceTrim*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
+  return Gain*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
  }
  USoundWaveProcedural* Read(const FLine& Line)
  {
@@ -71,11 +78,11 @@ namespace HWSpeech
   // remain valid for editor builds.
   const float Seconds=Info.SampleDataSize/48000.f;
   const float Tail=Seconds-Line.Duration;
-  if(FMath::Abs(Tail)>.005f&&FMath::Abs(Tail-1.f)>.005f)return nullptr;
+  if(FMath::Abs(Tail)>.005f&&(Line.End>0||FMath::Abs(Tail-1.f)>.005f))return nullptr;
   TArray<int16> Samples;
   Samples.SetNumUninitialized(Info.SampleDataSize/sizeof(int16));
   FMemory::Memcpy(Samples.GetData(),Info.SampleDataStart,Info.SampleDataSize);
-  for(auto& Sample:Samples)Sample=LimitVoicePeak(Sample);
+  if(Line.End==0)for(auto& Sample:Samples)Sample=LimitVoicePeak(Sample);
   auto* Wave=NewObject<USoundWaveProcedural>(GetTransientPackage(),NAME_None,RF_Transient);
   Wave->SetSampleRate(24000);Wave->NumChannels=1;Wave->Duration=Seconds;
   Wave->QueueAudio(reinterpret_cast<const uint8*>(Samples.GetData()),Info.SampleDataSize);
@@ -101,7 +108,9 @@ int32 UHighwaterWorld::CheckRadio()
  int32 Good=0;
  for(const auto& Line:HWSpeech::Table)if(HWSpeech::Read(Line))++Good;
  UE_LOG(LogHighwater,Display,TEXT("Highwater radio decoded %d/%d"),Good,int32(UE_ARRAY_COUNT(HWSpeech::Table)));
- return int32(UE_ARRAY_COUNT(HWSpeech::Table))-Good;
+ int32 Missing=int32(UE_ARRAY_COUNT(HWSpeech::Table))-Good;
+ for(const auto& Line:HWSpeech::Lures)if(!HWSpeech::Read(Line))++Missing;
+ return Missing;
 }
 void UHighwaterWorld::UnlockChime()
 {
@@ -131,6 +140,7 @@ void UHighwaterWorld::Completed(bool Suppressed)
 }
 void UHighwaterWorld::Silence()
 {
+ StopLure();
  auto* Message=NativeRadioMessage.Get();
  NativeRadioMessage=nullptr;
  auto* Sound=Radio.Get();
@@ -234,26 +244,11 @@ void UHighwaterWorld::Dispatch()
    UE_LOG(LogHighwater,Display,TEXT("ADA playback %s gain=%.2f"),*Cue,HWSpeech::Volume());}
  }else UE_LOG(LogHighwater,Warning,TEXT("Missing or invalid ADA recording %s"),*Cue);
 }
-void UHighwaterWorld::SilenceProximityVoices()
-{
- // Both native artefacts create the voice component when the player gets
- // close. It is independent of the narrative UI and the ambient loop.
- for(auto It=ProximitySpeakers.CreateIterator();It;++It){
-  auto* Pickup=(*It).Get();
-  if(!Pickup||Pickup->GetWorld()!=GetWorld()){It.RemoveCurrent();continue;}
-  const auto* Field=FindFProperty<FObjectPropertyBase>(Pickup->GetClass(),TEXT("m_MercerSphereVO"));
-  auto* Voice=Field?Cast<UAkComponent>(Field->GetObjectPropertyValue_InContainer(Pickup)):nullptr;
-  if(!IsValid(Voice)||Voice->GetWorld()!=GetWorld()||!Voice->IsRegistered()||!Voice->HasActiveEvents())continue;
-  const auto* Loop=FindFProperty<FObjectPropertyBase>(Pickup->GetClass(),TEXT("m_WeirdAlienLoop"));
-  if(!Loop||Loop->GetObjectPropertyValue_InContainer(Pickup)==Voice)continue;
-  Voice->SetOutputBusVolume(0.f);
-  Voice->Stop();
- }
-}
+#include "ArtefactRadio.inl"
 void UHighwaterWorld::PollKeys()
 {
  auto* PC=GetWorld()->GetFirstPlayerController();if(!PC||!PC->IsLocalController())return;
- SilenceProximityVoices();
+ PollProximity();
  HWRope::Poll(PC);
  PollSite(PC);
  PollWorkshop(PC);

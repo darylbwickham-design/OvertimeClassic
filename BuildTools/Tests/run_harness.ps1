@@ -41,11 +41,11 @@ function Get-MethodBlock([string]$FileName,[string]$StartText,[string]$EndText) 
     Get-MethodBlock Station.cpp 'void AHWOutpostFoundation::ReleaseRiftDisplay()' 'void AHWOutpostFoundation::EndPlay'
     Get-MethodBlock Works.cpp 'bool AHWOutpostPreview::FitTerrain' 'void AHWOutpostPreview::CheckValidPlacement'
 ) | Set-Content -LiteralPath "$testDir/ClassicMethods.inl" -Encoding utf8
-Get-MethodBlock Radio.cpp 'void UHighwaterWorld::Silence()' 'void UHighwaterWorld::PollKeys()' |
+Get-MethodBlock Radio.cpp 'void UHighwaterWorld::Silence()' '#include "ArtefactRadio.inl"' |
     Set-Content -LiteralPath "$testDir/RadioMethods.inl" -Encoding utf8
 @(
     Get-MethodBlock Works.cpp ' static bool ReplaceVanillaVoice(' ' static void FilterMessages('
-    Get-MethodBlock Radio.cpp ' constexpr float VoiceTrim=' ' float Volume()'
+    Get-MethodBlock Radio.cpp ' constexpr float VoiceTrim=' ' float Volume('
 ) | Set-Content -LiteralPath "$testDir/VoiceRules.inl" -Encoding utf8
 $vsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $vsRoot = & $vsWhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath

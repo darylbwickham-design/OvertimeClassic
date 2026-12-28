@@ -1,5 +1,11 @@
 # Classic Overtime 8.2.6 release candidate
 
+## Development build after RC4
+
+Wild Mercer Spheres and Somersloops can now imitate ADA with the Revision 3 recordings. These messages are lures. They do not update objectives, appear in the message history or replace the last replayable instruction. Real dialogue takes priority. Alt+F8 silences the current line. Nine recordings are eligible. The Survey Control message stays dormant until receipt of a photograph can be verified.
+
+The public RC4 download predates this change.
+
 For Satisfactory CL 588266 and SML 3.12.1 on Windows. This is the single Highwater plugin. Test on a new disposable world. Keep the original game and saves separate. Satisfactory Mod Manager can overwrite a manual installation.
 
 ## Known issue on Windows

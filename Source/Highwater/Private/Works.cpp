@@ -4,6 +4,8 @@
 #include "FGRecipeManager.h"
 #include "Registry/ModContentRegistry.h"
 #include "UI/FGGameUI.h"
+#include "AkAudioEvent.h"
+#include "AkComponent.h"
 #include "UI/Message/FGMessageSender.h"
 #include "Narrative/FGMessage.h"
 #include "FGTutorialIntroManager.h"
@@ -51,6 +53,23 @@ class FHighwaterModule final : public FDefaultModuleImpl
  FDelegateHandle BeltHandle;
  FDelegateHandle MessageHandle;
  FDelegateHandle PodExitHandle;
+ FDelegateHandle ProximityHandle;
+ using FPostOnObject=AkPlayingID(UAkAudioEvent::*)(UAkGameObject*,const FOnAkPostEventCallback*,AkCallbackFunc,void*,AkCallbackType,FWaitEndOfEventAction*,EAkAudioContext);
+ static void OnVoicePost(const AkPlayingID& Id,UAkAudioEvent* Event,UAkGameObject* Object,
+   const FOnAkPostEventCallback*,AkCallbackFunc,void*,AkCallbackType,FWaitEndOfEventAction*,EAkAudioContext)
+ {
+  if(!Id||!IsInGameThread()||!Event)return;
+  const FName Name=Event->GetFName();
+  static const FName Common(TEXT("Play_AlienProximityMessage_Split_Common"));
+  static const FName Rare(TEXT("Play_AlienProximityMessage_Split_Rare"));
+  static const FName Combined(TEXT("Play_MercerSphere_VO"));
+  if(Name!=Common&&Name!=Rare&&Name!=Combined)return;
+  auto* Component=Cast<UAkComponent>(Object);
+  auto* World=IsValid(Component)?Component->GetWorld():nullptr;
+  if(!World||World->bIsTearingDown||World->GetNetMode()==NM_DedicatedServer||
+     !Event->GetPathName().StartsWith(TEXT("/Game/WwiseAudio/Events/World/Benefit/WeirdAlienThing/")))return;
+  if(auto* HW=World->GetSubsystem<UHighwaterWorld>())HW->TrackProximityPost(Component,Name,Id);
+ }
  FDelegateHandle DrillHandle;
  FDelegateHandle HatcherHandle;
  FDelegateHandle ConstructHandle;
@@ -262,6 +281,8 @@ private:
   if(!DrillHandle.IsValid())DrillHandle=SUBSCRIBE_METHOD_AFTER(AFGBuildableManufacturer::GetAvailableRecipes,&HWFilterDrillRecipes);
   if(!MessageHandle.IsValid())MessageHandle=SUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,&FHighwaterModule::FilterMessages);
   if(!PodExitHandle.IsValid())PodExitHandle=SUBSCRIBE_METHOD_AFTER(AFGStartingPod::RequestDropPodExit,&FHighwaterModule::OnPodExit);
+  if(!ProximityHandle.IsValid()&&World->GetNetMode()!=NM_DedicatedServer)
+   ProximityHandle=SUBSCRIBE_METHOD_EXPLICIT_AFTER(FPostOnObject,UAkAudioEvent::PostOnGameObject,&FHighwaterModule::OnVoicePost);
   if(!SnapHandle.IsValid()){
    if(const auto* Sample=GetDefault<AFGConveyorBeltHologram>()){
     SnapHandle=SUBSCRIBE_METHOD_VIRTUAL(AFGConveyorBeltHologram::TrySnapToActor,Sample,&FHighwaterModule::AimBelt);
@@ -291,6 +312,7 @@ public:
   if(DrillHandle.IsValid())UNSUBSCRIBE_METHOD(AFGBuildableManufacturer::GetAvailableRecipes,DrillHandle);
   if(MessageHandle.IsValid())UNSUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,MessageHandle);
   if(PodExitHandle.IsValid())UNSUBSCRIBE_METHOD(AFGStartingPod::RequestDropPodExit,PodExitHandle);
+  if(ProximityHandle.IsValid())UNSUBSCRIBE_METHOD_EXPLICIT(FPostOnObject,UAkAudioEvent::PostOnGameObject,ProximityHandle);
   AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.Remove(BeltHandle);
   FWorldDelegates::OnWorldInitializedActors.Remove(WorldHandle);
   if(SnapHandle.IsValid()){

@@ -2,6 +2,22 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## Artefact proximity development check after RC4
+
+Revision 3 uses the ten complete 24 kHz WAVs in `Resources/Voice`. The direct mix applies 1.70 gain once, with the existing master and dialogue sliders. The lure player has its own transient sound, caption and shuffle bags. It does not queue a story message or change the save schema. Survey Control (09) is dormant pending a verifiable receipt of the first photograph. The public RC4 tag and package predate this addition.
+
+The Steam DX12 offscreen checks used a disposable CL 588266 installation, SML 3.12.1, a muted profile and a diagnostic DLL. For the routing checks, the diagnostic DLL substituted silent PCM after decoding and bypassed the zero slider gain for the lure channel only. The player-facing DLL contains neither change. These checks establish event routing and component state. They cannot establish the audible mix or absence of a short native sound before cancellation.
+
+| Check | Evidence |
+| --- | --- |
+| Natural proximity | A wild Mercer Sphere posted both split events in the first approach test. Both were suppressed because the loop was absent. After removing the loop requirement, a natural rare post selected 08. Its caption state began at 4.353 s against the supplied 4.340 s, then cleared while the tail continued. The separate loop remained active. |
+| Controlled posts | The driver posted the combined event on a real Somersloop and split events on a real Sphere. The combined event selected 02. The rare and common posts selected 07 and 04. An overlapping common post was suppressed. A skip cleared playback and caption state. A later common post selected 01. These posts test the routes without establishing their natural frequency. |
+| Range | One 354 m departure stopped playback. Another return about 69 m away left a line active. The final code ends a playing line beyond 25 m or the pickup's shorter significance range. The recorded distances and a shorter native range passed the C++ harness. The final cutoff still needs an in-game recheck. |
+| Audio and state | The game decoded all 55 original lines and all ten lures. The sampled last-message field stayed unchanged. Both approach sessions exited with code 0, no visible game window and no remaining game process. |
+| Remaining checks | Audible mix, automatic Somersloop selection, pickup mid-line, rendered captions, missing-file fallback, saving during a lure and reloading twice, multiplayer and Epic runtime. |
+
+Run `python BuildTools/Tests/verify_artefacts.py` with an optional Windows ZIP path to check the Rev3 digests, PCM format, peaks, timing, caption text and packaged recordings. The C++ harness also exercises the shuffle bags, gate, exit distances, voice isolation and radio arbitration.
+
 ## RC4 audio check on 27 December
 
 RC3 stopped the pod cinematic after its last vanilla acknowledgement had already started. An audio-enabled comparison confirmed a partial sentence. Allowing the cinematic to run on created an overlap. On game CL 588266 the local pod exit event fires about 24.5 seconds before the native landing message. RC4 starts a 300 ms fade 20.5 seconds after the exit event, provided the local pod is still playing the intro. The timed fade also retires the matching cinematic caption. The native landing completion signal and the existing gameplay filter remain in place.
