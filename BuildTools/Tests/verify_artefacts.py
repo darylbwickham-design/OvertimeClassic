@@ -8,6 +8,13 @@ import wave
 import zipfile
 
 root = Path(__file__).resolve().parents[2]
+private = root / "Source/Highwater/Private"
+route = (private / "ArtefactRadio.inl").read_text(encoding="utf-8-sig")
+hud = (private / "Fieldwork.cpp").read_text(encoding="utf-8-sig")
+assert "LureCaption" not in route + hud and ".Caption" not in route
+assert "Receiver->Display(RadioOpen?" in hud and ":FString(),RadioOpen?" in hud
+assert "CreateSound2D(GetWorld(),Wave,HWSpeech::Volume())" in route
+assert "LureSound->SetVolumeMultiplier(HWSpeech::Volume())" in route
 sheet = json.loads((root / "Design/ArtefactCues.json").read_text(encoding="utf-8"))
 assert sheet["revision"] == 3
 cues = sheet["cues"]
@@ -46,4 +53,4 @@ if len(sys.argv) > 1:
             rel = f"Resources/Voice/{key}.wav"
             assert z.read("Windows/" + rel) == (root / rel).read_bytes()
         print("PASS packaged artefact recordings and existing onboarding audio")
-print("PASS ten Rev3 recordings, timing, captions, gate metadata and PCM headroom")
+print("PASS ten Rev3 recordings, audio-only routing, shared playback gain, gate and PCM headroom")

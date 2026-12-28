@@ -459,7 +459,6 @@ private:
  TArray<int32> CommonLures,RareLures;
  int32 LastLure=0,ActiveLure=0;
  double LureEnd=0;
- FString LureCaption;
  void PollProximity();
  void StopLure();
  bool LureBlocked() const;

@@ -19,7 +19,7 @@ RC6 is the **8.2.6 prerelease** for playtesting. The updater and in-game mod lis
 
 ## What's new in 8.2.6 RC6
 
-- **ADA dialogue.** RC6 boosts the 55 ADA recordings by 6 dB before peak limiting. Master and Dialogue still control playback. The RC5 artefact proximity voices keep their existing levels.
+- **Voice playback.** RC6 adds 6 dB at playback to both ADA and artefact voices. Master and Dialogue still control them. Mercer Sphere and Somersloop proximity voices are audio only. Regular ADA subtitles are unchanged.
 - **Landing.** Overtime's “Landing confirmed” replaces the vanilla congratulations at pod exit. Vanilla ADA and alien dialogue are filtered during gameplay.
 - **Machines.** The update realigns 78 machine bodies and their connections. The Rolling Mill inputs are four metres apart, and the Powered Miner rotates around its resource node.
 - **Workshops and drills.** Construction reserves a free drive before placement. Dismantling releases it immediately. Compact drills filter output for the selected ore, including chalk, and retain their recipe on reload.

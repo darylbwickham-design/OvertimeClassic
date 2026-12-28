@@ -2,7 +2,9 @@
 
 ## RC6
 
-All 55 ADA radio recordings received a 6 dB boost before peak limiting. The Master and Dialogue sliders still control playback. Artefact proximity voices keep their RC5 levels.
+All 55 ADA radio recordings and all ten artefact proximity recordings now receive a 6 dB gain increase at playback, after the existing recording limiter. Master and Dialogue still control both channels. Start with a lower volume if your settings are near maximum.
+
+Mercer Sphere and Somersloop proximity voices play as audio only. They display no text. Regular ADA subtitles are unchanged. The 55 boosted ADA WAVs are retained, and the artefact WAVs are unchanged.
 
 ## RC5
 

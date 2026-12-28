@@ -162,14 +162,14 @@ void TestVoiceRules(){
  Options::available=false;assert(HWSpeech::Volume()==0.f);Options::available=true;
  for(int m=-1;m<=101;++m)for(int d=-1;d<=101;++d){
   Options::master=m/100.f;Options::dialogue=d/100.f;
-  assert(std::abs(HWSpeech::Volume()-std::clamp(m,0,100)*std::clamp(d,0,100)/10000.f)<1.e-6f);
+  assert(std::abs(HWSpeech::Volume()-std::clamp(m,0,100)*std::clamp(d,0,100)/10000.f*std::pow(10.f,6.f/20.f))<1.e-6f);
  }
  Options::master=Options::dialogue=1.f;
  std::vector<int16> samples;
  for(int i=-32768;i<=32767;++i)samples.push_back(int16(i));
  HWVoiceMix::Render(samples.data(),int(samples.size()),4.5f,27400);
  for(auto x:samples)assert(std::abs(int(x))<=27401);
- std::cout<<"PASS gameplay ADA and alien filtering, 10609 master/dialogue settings, PCM16 protection\n";
+ std::cout<<"PASS gameplay ADA and alien filtering, 10609 master/dialogue settings at +6 dB, PCM16 protection\n";
 }
 struct Saved {
  FString LastMessage;
@@ -233,16 +233,13 @@ void Test(){
    assert(mask==(rare?0x5e0:0x1e));
   }
  }
- assert(!HWArtefact::Caption(4.339,4.34f,13.302f));
- assert(HWArtefact::Caption(4.34f,4.34f,13.302f));
- assert(!HWArtefact::Caption(13.302f,4.34f,13.302f));
  assert(!HWArtefact::LeftRange(1062.7f,10000.f));
  assert(!HWArtefact::LeftRange(2103.4f,0.f));
  assert(HWArtefact::LeftRange(6902.3f,10000.f));
  assert(HWArtefact::LeftRange(35435.8f,0.f));
  assert(HWArtefact::LeftRange(1700.f,1500.f));
  early.lure=true;early.Silence();assert(!early.lure);
- std::cout<<"PASS artefact voice isolation, shuffle bags, gated Survey, caption window and cancellation\n";
+ std::cout<<"PASS artefact voice isolation, shuffle bags, gated Survey and cancellation\n";
  UIState ui;
  Saved flags;
  early.Book=&flags;
@@ -261,9 +258,9 @@ void Test(){
  ui.mMessageQueue.Reset();
  early.Dispatch();
  assert(flags.bLandingAnnounced&&flags.LastMessage=="Exp33"&&early.pc.component.starts==1);
- assert(!early.pc.component.bIsUISound&&early.pc.component.gain==1.f);
+ assert(!early.pc.component.bIsUISound&&early.pc.component.gain==HWVoiceMix::PlaybackGain);
  UFGGameUserSettings::master=.52f;UFGGameUserSettings::dialogue=.73f;
- early.Dispatch();assert(std::abs(early.pc.component.gain-.3796f)<1.e-6f);
+ early.Dispatch();assert(std::abs(early.pc.component.gain-.7574016f)<1.e-6f);
  UFGGameUserSettings::dialogue=0.f;early.Dispatch();assert(early.pc.component.gain==0.f);
  UFGGameUserSettings::master=UFGGameUserSettings::dialogue=1.f;
  const auto due=early.NoticeEnds;
@@ -314,10 +311,10 @@ void Test(){
   test.Dispatch();
   test.Dispatch();
   assert(test.pc.component.starts==1&&test.bNativeRadioStarted);
-  assert(!test.pc.component.bIsUISound&&test.pc.component.gain==1.f);
+  assert(!test.pc.component.bIsUISound&&test.pc.component.gain==HWVoiceMix::PlaybackGain);
   UFGGameUserSettings::master=0.f;test.Dispatch();assert(test.pc.component.gain==0.f);
   UFGGameUserSettings::master=.5f;UFGGameUserSettings::dialogue=.5f;
-  test.Dispatch();assert(test.pc.component.gain==.25f&&test.pc.component.starts==1);
+  test.Dispatch();assert(test.pc.component.gain==.25f*HWVoiceMix::PlaybackGain&&test.pc.component.starts==1);
   UFGGameUserSettings::master=UFGGameUserSettings::dialogue=1.f;
   if(mode==1){
    test.elapsed=test.NativeRadioDeadline;

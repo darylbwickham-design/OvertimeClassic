@@ -11,7 +11,6 @@ namespace HWArtefact
  {
   return Bag[Index]==Last&&Bag.Num()>1?(Index+1)%Bag.Num():Index;
  }
- inline bool Caption(double Time,float Start,float End){return Time>=Start&&Time<End;}
  inline bool LeftRange(float Distance,float NativeRange)
  {
   // The pickup can remain significant long after the listener has left.

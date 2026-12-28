@@ -2,7 +2,13 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
-## RC6 ADA recordings
+## RC6 replacement · playback gain and audio-only proximity
+
+The same 55 ADA masters and ten artefact recordings now play with a component multiplier of 10 raised to the power of 6/20 after PCM processing. At Master 52% and Dialogue 73%, gain changes from 0.3796 to 0.7574. Either slider at zero mutes both paths. The existing limiter runs before this additional gain. Near maximum settings, the final mix can exceed available headroom.
+
+The native harness passed 10,609 slider combinations, mid-line changes, mute, intro and normal subtitle tests. The artefact source checks confirm the proximity player uses this same gain for creation and updates and has no caption path to the HUD. The Survey Control gate remains in place. No live game launch or listening test was performed for the replacement.
+
+## Initial RC6 ADA recordings
 
 RC6 replaces the 36 Expedition, 12 Study and seven Family WAVs with the approved previews. All retain their original frame counts and mono 24 kHz PCM16 format. The raw masters received +6 dB before oversampled peak limiting. Integrated loudness increased by 4.40 to 6.00 LU, with a median of 5.73 LU. The ten artefact and 21 unused files retain their prior levels.
 

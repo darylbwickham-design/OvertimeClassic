@@ -2,7 +2,9 @@
 namespace HWVoiceMix
 {
  inline float Slider(float V){return V>0.f?(V<1.f?V:1.f):0.f;}
- inline float Volume(float Master,float Dialogue){return Slider(Master)*Slider(Dialogue);}
+ // +6 dB on the component, after Render. Preserve slider scaling and mute.
+ constexpr float PlaybackGain=1.995262315f;
+ inline float Volume(float Master,float Dialogue){return Slider(Master)*Slider(Dialogue)*PlaybackGain;}
 
  // Estimate intersample peaks at quarter-sample positions with a
  // normalized 12-tap Lanczos kernel. This affects gain, never pitch.

@@ -11,7 +11,7 @@ void UHighwaterWorld::TrackProximityPost(UAkComponent* Component,FName Event,uin
 void UHighwaterWorld::StopLure()
 {
  auto* Sound=LureSound.Get();
- LureSound=nullptr;ActiveLure=0;LureCaption.Reset();LureSource.Reset();LureLoop.Reset();
+ LureSound=nullptr;ActiveLure=0;LureSource.Reset();LureLoop.Reset();
  if(IsValid(Sound))Sound->Stop();
 }
 
@@ -75,13 +75,7 @@ void UHighwaterWorld::PollProximity()
      !IsValid(Listener)||!IsValid(LureSound)||!LureSound->IsPlaying()||Now>=LureEnd||LureBlocked()||
      (!LureLoop.IsExplicitlyNull()&&(!Loop||!Loop->IsRegistered()||!Loop->HasActiveEvents()))||
      HWArtefact::LeftRange(Source->GetDistanceTo(Listener),Source->mSignificanceRange))StopLure();
-  else{
-   LureSound->SetVolumeMultiplier(HWSpeech::Volume());
-   const auto& Line=HWSpeech::Lures[ActiveLure-1];
-   const double Time=Line.Duration-(LureEnd-Now);
-   if(HWArtefact::Caption(Time,Line.Start,Line.End))LureCaption=Line.Caption;
-   else LureCaption.Reset();
-  }
+  else LureSound->SetVolumeMultiplier(HWSpeech::Volume());
  }
  for(auto It=VoicePosts.CreateIterator();It;++It)
   if(!It.Key().IsValid()||It.Value().Expires<Now)It.RemoveCurrent();
