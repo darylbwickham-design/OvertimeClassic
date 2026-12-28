@@ -1,14 +1,14 @@
-# Classic Overtime 8.2.6 RC4
+# Classic Overtime 8.2.6 RC6
 
 ![Overtime](Resources/Icon128.png)
 
 Build an Outpost, put your first workshops to work and transform the platform into the Rift. Overtime replaces the HUB and Space Elevator progression with its own production chains and research.
 
-**[Download Overtime Updater 1.1.3](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/OvertimeUpdater.exe)** · [Windows ZIP](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/Overtime-8.2.6-Windows.zip) · [All RC4 downloads](https://github.com/darylbwickham-design/Overtime/releases/tag/v8.2.6)
+**[Download Overtime Updater 1.1.3](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/OvertimeUpdater.exe)** · [Windows ZIP](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/Overtime-8.2.6-Windows.zip) · [All RC6 downloads](https://github.com/darylbwickham-design/Overtime/releases/tag/v8.2.6)
 
 **Windows x64 · Steam or Epic · Satisfactory CL 588266 · SML 3.12.1**
 
-RC4 is the **8.2.6 prerelease** for playtesting. The updater and in-game mod list show **8.2.6**. This repository holds the source and [development history](docs/classic-history.md) for the single Classic plugin, `Highwater`.
+RC6 is the **8.2.6 prerelease** for playtesting. The updater and in-game mod list show **8.2.6**. Check for RC6 in the release notes before reinstalling. This repository holds the source and [development history](docs/classic-history.md) for the single Classic plugin, `Highwater`.
 
 > [!IMPORTANT]
 > **Use DirectX 12.** Vulkan can crash or hang when you quit. RC4 was playtested on Steam with DX12. The Epic build is included but has not been playtested.
@@ -17,9 +17,10 @@ RC4 is the **8.2.6 prerelease** for playtesting. The updater and in-game mod lis
 
 [Use the installer](#use-the-installer) · [Install manually](#install-the-mod-manually) · [Build the mod](#build-the-mod-from-source) · [Build the installer](#build-the-installer-from-source)
 
-## What's new in 8.2.6 RC4
+## What's new in 8.2.6 RC6
 
-- **Landing and dialogue.** Overtime's “Landing confirmed” replaces the vanilla congratulations at pod exit. Vanilla ADA and alien dialogue are filtered during gameplay. Overtime speech is 3 dB louder with peak protection.
+- **ADA dialogue.** RC6 boosts the 55 ADA recordings by 6 dB before peak limiting. Master and Dialogue still control playback. The RC5 artefact proximity voices keep their existing levels.
+- **Landing.** Overtime's “Landing confirmed” replaces the vanilla congratulations at pod exit. Vanilla ADA and alien dialogue are filtered during gameplay.
 - **Machines.** The update realigns 78 machine bodies and their connections. The Rolling Mill inputs are four metres apart, and the Powered Miner rotates around its resource node.
 - **Workshops and drills.** Construction reserves a free drive before placement. Dismantling releases it immediately. Compact drills filter output for the selected ore, including chalk, and retain their recipe on reload.
 - **Outpost.** Placement accounts for raised terrain. Both Build Gun views show the deployed Outpost with the folded Rift.
@@ -59,7 +60,7 @@ Install SML 3.12.1 first. Close Satisfactory and Satisfactory Mod Manager (SMM).
 Get-FileHash .\Overtime-8.2.6-Windows.zip -Algorithm SHA256
 ```
 
-Compare the hash with the Windows ZIP entry in `SHA256SUMS.txt`. Stop if they differ. The [RC4 receipt](docs/classic-8.2.6-receipts.json) also records the exact hash of the tested package.
+Compare the hash with the standard Windows ZIP entry in `SHA256SUMS.txt`. Stop if they differ. Files labelled RC4 or RC5 are earlier builds for rollback.
 
 ### Option 1 — Install in your existing game
 
@@ -69,7 +70,7 @@ Find the Satisfactory folder containing `Engine` and `FactoryGame`. [Install the
 
 1. Check that you have room for a second copy of the entire game. In File Explorer, **copy** the whole Satisfactory folder to a location outside the launcher library, such as `D:\Games\Satisfactory - Overtime`. This copies SML and your current mods too.
 2. Open the copy. Confirm that `FactoryGame\Mods\SML\SML.uplugin` is present. Keep SMM pointed at the original folder.
-3. [Install the files](#install-the-files) in the **copy** unless it already contains the signed RC4 package. Then [create a desktop shortcut](#create-a-desktop-shortcut).
+3. [Install the files](#install-the-files) in the **copy** unless it already contains the signed RC6 package. Then [create a desktop shortcut](#create-a-desktop-shortcut).
 
 Both installations can see the same saves. Use a distinct save name for Overtime. Store updates to the original game may leave the copy on an older build.
 
@@ -101,10 +102,10 @@ Satisfactory/
 
 Use Windows x64, Visual Studio 2022 with Desktop development with C++, MSVC v143 and Windows SDK, Python 3.12, the Satisfactory **5.6.1-CSS** Unreal fork and a prepared SML 3.12.1 development project for CL 588266. Obtain the engine and game SDK separately from the [Satisfactory modding setup guide](https://docs.ficsit.app/satisfactory-modding/latest/Development/BeginnersGuide/index.html). The SDK project must include its normal SML and Wwise dependencies.
 
-1. Clone the [RC4 source tag](https://github.com/darylbwickham-design/OvertimeClassic/tree/classic/8.2.6-rc4) from a short path in PowerShell. The final command should print `e031c01ca17ce8fbae11e83bf51c296d13fef128`. For ongoing development, use the [development branch](https://github.com/darylbwickham-design/OvertimeClassic/tree/development-8.2.6) and follow the [checkpoint guide](CONTRIBUTING.md).
+1. Clone the [development branch](https://github.com/darylbwickham-design/OvertimeClassic/tree/development-8.2.6) from a short path in PowerShell. Compare the commit with the source link in the release notes. For ongoing development, follow the [checkpoint guide](CONTRIBUTING.md).
 
    ```powershell
-   git clone --single-branch --branch classic/8.2.6-rc4 https://github.com/darylbwickham-design/OvertimeClassic.git
+   git clone --single-branch --branch development-8.2.6 https://github.com/darylbwickham-design/OvertimeClassic.git
    Set-Location OvertimeClassic
    git rev-parse HEAD
    ```

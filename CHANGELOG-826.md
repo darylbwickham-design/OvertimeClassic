@@ -1,10 +1,14 @@
 # Classic Overtime 8.2.6 release candidate
 
-## Development build after RC4
+## RC6
+
+All 55 ADA radio recordings received a 6 dB boost before peak limiting. The Master and Dialogue sliders still control playback. Artefact proximity voices keep their RC5 levels.
+
+## RC5
 
 Wild Mercer Spheres and Somersloops can now imitate ADA with the Revision 3 recordings. These messages are lures. They do not update objectives, appear in the message history or replace the last replayable instruction. Real dialogue takes priority. Alt+F8 silences the current line. Nine recordings are eligible. The Survey Control message stays dormant until receipt of a photograph can be verified.
 
-The public RC4 download predates this change.
+RC4 predates this change.
 
 This development build also balances radio and artefact speech against the recorded vanilla landing dialogue. Each recording has its own gain and peak protection. Master and Dialogue changes apply during playback, including the optional native kit announcement. Pausing the game pauses the lines.
 

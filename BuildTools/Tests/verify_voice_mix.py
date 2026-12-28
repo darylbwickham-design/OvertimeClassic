@@ -17,6 +17,8 @@ TARGET = -12.40  # Mono LUFS before the two game sliders and stereo output. See 
 CUES = {c['id']: c for c in json.loads((ROOT/'Design/ArtefactCues.json').read_bytes())['cues']}
 FILES = sorted((ROOT/'Resources/Voice').glob('*.wav'))
 ROW = re.compile(r'\{TEXT\("(\w+)"\), ([\d.]+)f, (\d+)\},')
+ADA = set(re.findall(r'\{TEXT\("(\w+)"\)', ''.join(
+    (SOURCE/n).read_text(encoding='utf-8-sig') for n in ('WorksVoice.inl', 'ExpeditionVoice.inl'))))
 
 
 def measure(data, ffmpeg):
@@ -38,9 +40,12 @@ def check(path, args, table):
         raise ValueError(path)
     cue = CUES.get(key)
     region = slice(round(cue['speech_start_s']*24000)*2, round(cue['speech_end_s']*24000)*2) if cue else slice(None)
-    before, _ = measure(raw[region], args.ffmpeg)
-    gain, cap = (10**((TARGET-before)/20), 27400) if args.write else table[key]
-    for _ in range(12 if args.write else 1):
+    before, source_peak = measure(raw[region], args.ffmpeg)
+    # RC6 deliberately retains RC5 gains for the approved louder ADA masters.
+    # Recalibrating those 55 files to TARGET would undo the boost.
+    calibrate = args.write and key not in ADA
+    gain, cap = (10**((TARGET-before)/20), 27400) if calibrate else table[key]
+    for _ in range(12 if calibrate else 1):
         gain = round(gain, 7)
         payload = struct.pack('<ifi', frames, gain, cap) + raw
         mixed = subprocess.run([args.meter], input=payload, capture_output=True, check=True).stdout
@@ -49,12 +54,15 @@ def check(path, args, table):
         level, peak = measure(mixed[region], args.ffmpeg)
         if cue:
             _, peak = measure(mixed, args.ffmpeg)
-        if abs(level-TARGET) <= .10 and peak <= -1.00:
+        if not calibrate or (abs(level-TARGET) <= .10 and peak <= -1.00):
             break
         if peak > -1.00:
             cap = int(cap*10**((-1.15-peak)/20))
         gain *= 10**((TARGET-level)/20)
-    if not (abs(level-TARGET) <= .15 and peak <= -.99):
+    if key in ADA:
+        if not (source_peak <= -.99 and -10.5 <= level <= -9.2 and peak <= -.90):
+            raise ValueError((key, 'RC6 ADA level or peak', source_peak, level, peak))
+    elif not (abs(level-TARGET) <= .15 and peak <= -.99):
         raise ValueError((key, gain, cap, level, peak))
     return key, dict(gain=gain, ceiling=cap, sourceLUFS=before, mixedLUFS=level, fullClipTruePeakDBTP=peak,
                      frames=frames, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -66,21 +74,19 @@ def main():
     parser.add_argument('--ffmpeg', default='ffmpeg')
     parser.add_argument('--report', type=Path)
     parser.add_argument('--package', type=Path)
-    parser.add_argument('--write', action='store_true', help='Regenerate the per-recording table')
+    parser.add_argument('--write', action='store_true', help='Recalibrate non-ADA entries, keeping RC6 ADA gains')
     args = parser.parse_args()
-    table = {}
     names = {p.stem for p in FILES}
     if len(names) != 86 or len(CUES) != 10:
         raise ValueError('Check the current Classic voice inventory')
     live = re.findall(r'\{TEXT\("(\w+)"\)', ''.join((SOURCE/n).read_text(encoding='utf-8-sig') for n in
                       ('WorksVoice.inl', 'ExpeditionVoice.inl', 'ArtefactVoice.inl')))
-    if len(set(live)) != 65 or not set(live) <= names:
+    if len(ADA) != 55 or len(set(live)) != 65 or not set(live) <= names or ADA.intersection(CUES):
         raise ValueError('Runtime voice inventory mismatch')
-    if not args.write:
-        rows = ROW.findall(TABLE.read_text())
-        table = {k: (float(g), int(c)) for k, g, c in rows}
-        if set(table) != names or len(rows) != len(names):
-            raise ValueError('Missing or repeated calibration')
+    rows = ROW.findall(TABLE.read_text())
+    table = {k: (float(g), int(c)) for k, g, c in rows}
+    if set(table) != names or len(rows) != len(names):
+        raise ValueError('Missing or repeated calibration')
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         result = dict(pool.map(lambda p: check(p, args, table), FILES))
     if args.write:

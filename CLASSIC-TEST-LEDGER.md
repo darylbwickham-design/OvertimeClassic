@@ -2,6 +2,14 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## RC6 ADA recordings
+
+RC6 replaces the 36 Expedition, 12 Study and seven Family WAVs with the approved previews. All retain their original frame counts and mono 24 kHz PCM16 format. The raw masters received +6 dB before oversampled peak limiting. Integrated loudness increased by 4.40 to 6.00 LU, with a median of 5.73 LU. The ten artefact and 21 unused files retain their prior levels.
+
+The existing RC5 gain table and peak limiter still apply during playback. The C++ meter measured the 55 processed ADA lines at −10.34 to −9.33 LUFS mono, with a median of −9.74 LUFS and a maximum true peak of −0.97 dBTP. The increase over RC5 after processing is about 2.7 LU at the median. The meter passed all 86 recordings. The artefact timing and inventory test passed. The verifier preserves the ADA gains when recalibrating other recordings.
+
+No client was launched for RC6. The evidence below describes earlier builds. Installation and listening tests are pending.
+
 ## Voice balance and settings after RC4
 
 The reference was a previous stereo game capture with Master at 52% and Dialogue at 73%. Vanilla ADA measured −26.88 LUFS integrated in the 199.2411–204.4346 s landing interval before Overtime started. This includes game ambience. Matching earlier Overtime recordings against their in-game captures gave an estimated −14.48 dB difference between processed mono speech and the stereo output at those settings. That gives a target of −12.40 LUFS mono before the sliders. This is an estimate from one vanilla scene. Other scenes, sound devices and slider settings can differ.
