@@ -1,4 +1,5 @@
 #include "Works.h"
+#include "PodMonitor.h"
 #include "RiftArtwork.h"
 #include "MineHead.h"
 #include "FGRecipeManager.h"
@@ -302,11 +303,13 @@ private:
 public:
  void StartupModule() override
  {
+  HighwaterPodMonitor::Install();
   BeltHandle=AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.AddStatic(&FHighwaterModule::GatherSolids);
   WorldHandle=FWorldDelegates::OnWorldInitializedActors.AddRaw(this,&FHighwaterModule::InstallTargets);
  }
  void ShutdownModule() override
  {
+  HighwaterPodMonitor::Uninstall();
   if(HatcherHandle.IsValid())UNSUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,HatcherHandle);
   if(ConstructHandle.IsValid())UNSUBSCRIBE_METHOD(UFGBuildGunStateBuild::InternalConstructHologram,ConstructHandle);
   if(DrillHandle.IsValid())UNSUBSCRIBE_METHOD(AFGBuildableManufacturer::GetAvailableRecipes,DrillHandle);

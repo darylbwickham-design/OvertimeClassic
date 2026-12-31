@@ -1,5 +1,11 @@
 # Classic Overtime 8.2.6 release candidate
 
+## RC7
+
+Play through onboarding to see the revised Pod 03 monitor sequence, including the headset touch and strap grip. The briefing uses separate ADA and display effects tracks, plus 17 English captions. The game still handles the descent and pod exit. Overtime's “Landing confirmed” remains the first custom instruction after landing.
+
+The monitor uses the existing cinematic and does not replace game files. The Master, Dialogue and Sound Effects sliders control the new tracks. The monitor applies a gentler gain curve at high volumes. Gameplay ADA and proximity playback keep the RC6 settings.
+
 ## RC6
 
 All 55 ADA radio recordings and all ten artefact proximity recordings now receive a 6 dB gain increase at playback, after the existing recording limiter. Master and Dialogue still control both channels. Start with a lower volume if your settings are near maximum.

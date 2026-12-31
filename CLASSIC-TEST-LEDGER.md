@@ -2,6 +2,19 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## RC7 Pod 03 monitor
+
+The runtime uses one 1,978-frame H.264 movie (1920 × 1080 at 30 fps), two 3,164,800-frame PCM16 stereo streams (48 kHz) and 17 English caption intervals. All three media hashes matched the revised arm handoff. FFmpeg decoded the movie through the end. At Master 52%, Dialogue 73% and Sound Effects 54%, the combined replacement tracks measured −19.0 LUFS and −4.7 dBTP before game output. The unbounded +7 dB mix would reach +4.2 dBTP at maximum. Each component now approaches 1.15 above 0.90 gain. At the 1.15 upper bound the combined tracks measured −1.6 dBTP. This affects only the two new tracks.
+
+The handoff's three synthetic checks passed against the integrated source. They cover 15 setup cases, ownership of Wwise callbacks, fallback, different clock offsets, pause, skips, early event end, restoration and teardown. An additional sweep passed 10,201 gain and mute cases. The Classic harness passed its landing, skipped tutorial, audio, placement and progression checks. These results do not establish live client behavior.
+
+Manual check on a fresh Classic save with onboarding enabled
+
+1. Keep the first-person view. Check that one greeting plays and that the headset touch and strap grip match the screen. Check English captions against the speech.
+2. Check independent Dialogue and Sound Effects changes, pause and resume. Listen for any stock greeting or overlapping speech.
+3. After the monitor clears, check descent audio and one “Landing confirmed” at pod exit. Confirm the first objective and salvage prompt.
+4. Check skipping onboarding on a fresh save. Verify no leftover movie audio or captions, then check kit and workshop training. Steam and Epic client playback, subtitle preferences, other languages and multiplayer remain unverified.
+
 ## RC6 replacement · playback gain and audio-only proximity
 
 The same 55 ADA masters and ten artefact recordings now play with a component multiplier of 10 raised to the power of 6/20 after PCM processing. At Master 52% and Dialogue 73%, gain changes from 0.3796 to 0.7574. Either slider at zero mutes both paths. The existing limiter runs before this additional gain. Near maximum settings, the final mix can exceed available headroom.

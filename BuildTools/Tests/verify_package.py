@@ -71,6 +71,8 @@ def main():
         entries=z.namelist()
         check(len(entries)==len(set(entries)) and z.testzip() is None,'ZIP integrity')
         files={p.relative_to(ROOT).as_posix():p for p in (ROOT/'Resources').rglob('*') if p.is_file()}
+        movie='Content/Movies/OT_Pod03_Display.mp4'
+        files[movie]=ROOT/movie
         for name in ('Highwater.uplugin','CHANGELOG-826.md','Industry.md','Journey.md','Commissioning.md'):
             files[name]=ROOT/name
         for store in ('Steam','EGS'):
@@ -94,6 +96,7 @@ def main():
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     with zipfile.ZipFile(source) as z:
         check(z.comment.decode()==commit and z.testzip() is None,'Source revision or CRC')
+        check(hashlib.sha256(z.read(movie)).hexdigest()==payload[movie],'Monitor source differs')
         names=set(z.namelist())
         check(not any(re.search(r'^(dist|QA|Prototype|Reference|ReleaseBaseline)/|\.dpapi$',n,re.I)
                       for n in names),'Non-source inputs in source archive')

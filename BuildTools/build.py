@@ -67,6 +67,18 @@ def package(owner, stage, dest):
     version = json.loads((ROOT / "Highwater.uplugin").read_text())["SemVersion"]
     output = dest / f"Overtime-{version}-Windows.zip"
     files = {ROOT / name: name for name in ("Highwater.uplugin", "Commissioning.md", "Industry.md", "Journey.md", "CHANGELOG-826.md")}
+    # AV5 reads these exact files directly from the plugin directory.
+    expected = {
+        "Content/Movies/OT_Pod03_Display.mp4": "fff2a37832d350276af7fcdc5ead33371d8b194cdb1a6003a3aa53b412f135f4",
+        "Resources/Pod03/ADA.pcm": "20d2481180380c8cfe6cf74076a5cebd88037a0d0a3cbd1e3515dba23e2661c3",
+        "Resources/Pod03/DisplayFX.pcm": "c4d37e6ab9252a72789b9aca68a18bf8c2a7ad99234900deae964476fae250dc",
+    }
+    for relative, expected_sha in expected.items():
+        file = ROOT / relative
+        with file.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != expected_sha:
+                raise ValueError(f"Unexpected Pod 03 file: {relative}")
+        files[file] = relative
     for file in (ROOT / "Resources").rglob("*"):
         if file.is_file():
             files[file] = file.relative_to(ROOT).as_posix()

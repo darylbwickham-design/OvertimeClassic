@@ -5,6 +5,7 @@ public class Highwater : ModuleRules
  {
    PCHUsage=PCHUsageMode.UseExplicitOrSharedPCHs;
    PrivateDependencyModuleNames.Add("ProceduralMeshComponent");
+   PrivateDependencyModuleNames.AddRange(new[] { "MediaAssets", "Media", "WwiseSoundEngine" });
    PrivateDependencyModuleNames.AddRange(new[] { "Core","CoreUObject","Engine","FactoryGame","SML","AbstractInstance","Slate","SlateCore","UMG","Projects","InputCore","EnhancedInput","GameplayTags","PhysicsCore","AkAudio" });
  }
 }
