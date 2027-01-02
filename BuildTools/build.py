@@ -70,6 +70,8 @@ def package(owner, stage, dest):
     # AV5 reads these exact files directly from the plugin directory.
     expected = {
         "Content/Movies/OT_Pod03_Display.mp4": "fff2a37832d350276af7fcdc5ead33371d8b194cdb1a6003a3aa53b412f135f4",
+        "Resources/Transfer/Airlock.bin": "12961e2cfc24f70ddcce72db2bef3d2cec1381c54f9250ec8d8799afef04e2c3",
+        "Resources/Transfer/Finishes.bin": "6ece4cf1385343b44d52e3ac910de6b02769ab9bb99e988216c3a919a29c8495",
         "Resources/Pod03/ADA.pcm": "20d2481180380c8cfe6cf74076a5cebd88037a0d0a3cbd1e3515dba23e2661c3",
         "Resources/Pod03/DisplayFX.pcm": "c4d37e6ab9252a72789b9aca68a18bf8c2a7ad99234900deae964476fae250dc",
     }

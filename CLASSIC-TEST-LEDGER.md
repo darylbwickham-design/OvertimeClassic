@@ -2,6 +2,14 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## RC8 cryo transfer
+
+RC8 integrates the early transfer from CryoPod 0.3.0 in Highwater's local Pod 03 setup and fallback. The standalone plugin, module and allocator shim are excluded. The release uses Highwater's Unreal module allocator. The two transfer data files match the prototype inventory. The RC7 cook, movie, PCM tracks, captions, playback gain, final exit and progression are unchanged.
+
+Compiled offline checks exercised the integrated route at 21,001 sample times and the sequence ticker across three runs, pause, skip, clock reset, timeout, loss of local ownership or hardware, and world teardown. All passed. The 50,112 triangles and ten texture maps decoded successfully. The six timing rates and 63 prototype projection samples passed. The Classic regression harness also passed, including 10,609 voice slider settings. These checks do not measure live performance.
+
+For player acceptance, disable the standalone prototype, install from the public updater, start a new game with onboarding, watch through the monitor and listen at landing. Test a backed-up Classic save separately. The reported cross-version spawn below the Outpost is outside this change.
+
 ## RC7 Pod 03 monitor
 
 The runtime uses one 1,978-frame H.264 movie (1920 × 1080 at 30 fps), two 3,164,800-frame PCM16 stereo streams (48 kHz) and 17 English caption intervals. All three media hashes matched the revised arm handoff. FFmpeg decoded the movie through the end. At Master 52%, Dialogue 73% and Sound Effects 54%, the combined replacement tracks measured −19.0 LUFS and −4.7 dBTP before game output. The unbounded +7 dB mix would reach +4.2 dBTP at maximum. Each component now approaches 1.15 above 0.90 gain. At the 1.15 upper bound the combined tracks measured −1.6 dBTP. This affects only the two new tracks.

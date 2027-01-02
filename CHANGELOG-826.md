@@ -1,5 +1,11 @@
 # Classic Overtime 8.2.6 release candidate
 
+## RC8
+
+New games with onboarding enabled now begin with the CryoPod 0.3.0 wake-up and transfer. The seat docks in the starting pod before the RC7 monitor briefing. Its movie, separate ADA and effects tracks, captions and landing cue are unchanged. The final pod exit still uses the game's existing sequence.
+
+The transfer is part of Classic. Disable any standalone CryoPod prototype before testing. Back up saves first and test existing Classic saves separately. Compatibility across mod versions is unconfirmed. Use DirectX 12.
+
 ## RC7
 
 Play through onboarding to see the revised Pod 03 monitor sequence, including the headset touch and strap grip. The briefing uses separate ADA and display effects tracks, plus 17 English captions. The game still handles the descent and pod exit. Overtime's “Landing confirmed” remains the first custom instruction after landing.

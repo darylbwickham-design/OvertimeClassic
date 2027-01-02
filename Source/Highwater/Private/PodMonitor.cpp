@@ -16,6 +16,7 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogHWPod03, Log, All);
 
+namespace Cryo { void Begin(AFGStartingPod*); void Install(); void Uninstall(); }
 namespace HighwaterPodMonitor
 {
     // CL 588266. Use the BlueprintNativeEvent dispatch around the actual pod
@@ -149,6 +150,7 @@ namespace HighwaterPodMonitor
             SettingUp=Pod;
             HighwaterPodBriefing::Arm(Pod,Media.Player);
             Scope(Pod);
+            Cryo::Begin(Pod);
             SettingUp.Reset();
         }
         if (!IsLocalPod(Pod) || !IsValid(Media.Player)) return;
@@ -173,7 +175,10 @@ namespace HighwaterPodMonitor
             if (!Media.Resolve()) return;
             UE_LOG(LogHWPod03,Display,TEXT("AV5 local setup via cinematic post"));
             if (Media.Player->GetUrl().Contains(TEXT("OT_Pod03_Display.mp4")) || Media.OpenDirectly())
+            {
                 HighwaterPodBriefing::Arm(Pod,Media.Player);
+                Cryo::Begin(Pod);
+            }
             return;
         }
     }
@@ -182,6 +187,14 @@ namespace HighwaterPodMonitor
     {
         if (SetupHook.IsValid() || IsRunningCommandlet() || IsRunningDedicatedServer() || GIsEditor ||
             FParse::Param(FCommandLine::Get(),TEXT("HWStockPodMovie"))) return;
+        // A standalone prototype already owns the same movie and sequence hooks.
+        const auto Prototype=IPluginManager::Get().FindPlugin(TEXT("CryoPod"));
+        if (Prototype.IsValid() && Prototype->IsEnabled())
+        {
+            UE_LOG(LogHWPod03,Warning,TEXT("Standalone CryoPod enabled. Deferring intro to that plugin."));
+            return;
+        }
+        Cryo::Install();
         FSetupHook::InstallHook(SetupLabel);
         SetupHook=FSetupHook::AddHandlerBefore(&Setup);
         HighwaterPodBriefing::Install();
@@ -190,6 +203,7 @@ namespace HighwaterPodMonitor
 
     void Uninstall()
     {
+        Cryo::Uninstall();
         HighwaterPodBriefing::Uninstall();
         if (SetupHook.IsValid())
         {
@@ -199,3 +213,8 @@ namespace HighwaterPodMonitor
         StopObserving();
     }
 }
+
+
+
+
+#include "CryoTransfer.inl"
